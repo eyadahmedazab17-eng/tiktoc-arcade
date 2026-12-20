@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Tik Toc Arcade - تسجيل الدخول</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #060b16;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .hidden { display: none !important; }
+    h1 { font-size: 1.55rem; color: #38bdf8; margin-bottom: 6px; text-align: center; }
+    .subtitle { color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; text-align: center; margin-bottom: 18px; }
+    .form-group { display: flex; flex-direction: column; gap: 12px; }
+    label { display: block; font-size: 0.85rem; color: #94a3b8; font-weight: 700; margin-bottom: 5px; }
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #090d16;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    .err { color: #fca5a5; font-size: 0.82rem; min-height: 18px; text-align: center; }
+    .btn-primary {
+      width: 100%;
+      margin-top: 4px;
+      background: #0ea5e9;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #38bdf8; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 16px;
+    }
+    .user-badge { font-weight: 800; font-size: 0.9rem; color: #f8fafc; word-break: break-all; }
+    .user-badge span { color: #38bdf8; }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .game-tile {
+      background: #090d16;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .game-tile:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    .game-icon { font-size: 1.7rem; margin-bottom: 6px; }
+    .game-title { font-size: 0.92rem; font-weight: 800; color: #f8fafc; }
+    .game-desc { font-size: 0.76rem; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+    .active-box {
+      margin-top: 14px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+    }
+    .active-box strong { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card" id="loginView">
+    <h1>Tik Toc Arcade</h1>
+    <p class="subtitle">سجّل دخولك بإيميل تجريبي وباسورد للدخول إلى قائمة الألعاب.</p>
+    <form class="form-group" id="loginForm">
+      <div>
+        <label for="emailInput">الإيميل (البريد الإلكتروني)</label>
+        <input type="email" id="emailInput" placeholder="pilot@example.com" required />
+      </div>
+      <div>
+        <label for="passwordInput">الباسورد (كلمة المرور)</label>
+        <input type="password" id="passwordInput" placeholder="••••••••" minlength="4" required />
+      </div>
+      <div class="err" id="errBox"></div>
+      <button type="submit" class="btn-primary">تسجيل الدخول</button>
+    </form>
+  </div>
+  <div class="card hidden" id="portalView">
+    <div class="top-bar">
+      <div class="user-badge">الحساب: <span id="activeUserEmail">user@example.com</span></div>
+      <button type="button" class="btn-logout" id="logoutBtn">تسجيل خروج</button>
+    </div>
+    <div class="games-grid">
+      <div class="game-tile" data-game="مقاتلة السماء (تحكم باللمس)">
+        <div class="game-icon">✈️</div><div class="game-title">مقاتلة السماء</div>
+        <div class="game-desc">تحكم باللمس وضرب الطيارات المهاجمة</div>
+      </div>
+      <div class="game-tile" data-game="مدينة القيادة">
+        <div class="game-icon">🏙️</div><div class="game-title">مدينة القيادة</div>
+        <div class="game-desc">شوارع وسيارات ومطاعم ومستشفيات</div>
+      </div>
+      <div class="game-tile" data-game="توك توك السريع">
+        <div class="game-icon">🛺</div><div class="game-title">توك توك السريع</div>
+        <div class="game-desc">التقط الركاب ووصّلهم بأمان</div>
+      </div>
+      <div class="game-tile" data-game="الطالب والمنهج">
+        <div class="game-icon">🎒</div><div class="game-title">الطالب والمنهج</div>
+        <div class="game-desc">اجري واقفز وتفادى العقبات</div>
+      </div>
+    </div>
+    <div class="active-box" id="selectedBox">اختر لعبة من القائمة أعلاه للبدء.</div>
+  </div>
+  <script>
+    const STORAGE_KEY = 'tiktoc_arcade_session_v1';
+    const loginView = document.getElementById('loginView');
+    const portalView = document.getElementById('portalView');
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('emailInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const errBox = document.getElementById('errBox');
+    const activeUserEmail = document.getElementById('activeUserEmail');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const selectedBox = document.getElementById('selectedBox');
+    function showPortal(email) {
+      activeUserEmail.textContent = email;
+      loginView.classList.add('hidden');
+      portalView.classList.remove('hidden');
+    }
+    function showLogin() {
+      portalView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      passwordInput.value = '';
+      errBox.textContent = '';
+    }
+    const savedEmail = localStorage.getItem(STORAGE_KEY);
+    if (savedEmail) {
+      emailInput.value = savedEmail;
+      showPortal(savedEmail);
+    }
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const pass = passwordInput.value.trim();
+      if (!email.includes('@') || pass.length < 4) {
+        errBox.textContent = 'أدخل إيميل صحيح وباسورد من 4 أحرف على الأقل.';
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, email);
+      showPortal(email);
+    });
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      showLogin();
+    });
+    document.querySelectorAll('.game-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const g = tile.dataset.game;
+        selectedBox.innerHTML = `تم اختيار: <strong>${g}</strong> — جاهز لتشغيل اللعبة هنا.`;
+      });
+    });
+  </script>
+</body>
+</html>
